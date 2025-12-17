@@ -255,7 +255,8 @@ def placeone(box, kombu, g):
                 return
     
 
-def fillerup(box, kombu, bungo):
+def fillerup(za, boxen, kombu, bungo):
+    box = boxen[za]
     box = box.split(" ")
   #  print(box)
     x,y=ints(box[0])
@@ -264,6 +265,7 @@ def fillerup(box, kombu, bungo):
     t = box[1:]
 
     targ = []
+    tatata = sum(ints(" ".join(t)))
     
     for i,v in enumerate(t):
         v=int(v)
@@ -274,7 +276,7 @@ def fillerup(box, kombu, bungo):
         for x in range(v):
             targ.append(bungo[i])
 
-    print("targ:",targ)
+#    print("targ:",targ)
 
             #    print(bungo)
 
@@ -288,15 +290,18 @@ def fillerup(box, kombu, bungo):
     
         #            placeone(tree, kombu, bungo[0][0])
         #            placeone(tree, kombu, bungo[1][0])
-    pprint(tree)
-    print(sum(sum(tree!=0)))
-    
-#pprint(kombu)
-for za in boxen:
-    print("doing ", za)
-    
-    fillerup(za, kombu, bungo)
+#    pprint(tree)
+    print(sum(sum(tree!=0)),tatata)
+    return (sum(sum(tree!=0))==tatata)
 
+#pprint(kombu)
+s=0
+for za in range(len(boxen)):
+    print("doing ", za)
+
+    d=fillerup(za, boxen, kombu, bungo, done=[za])
+    s+=d
+    print("--> sum:",s)
 
     
 
