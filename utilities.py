@@ -914,3 +914,13 @@ assert(rangemerge(range(1,3),range(0,4))==[range(0,4)])
 assert(rangemerge(range(0,4),range(1,3))==[range(0,4)])
 
 #
+
+def freqcount(arr):
+    v = dict()
+    for i in arr:
+        try:
+            v[i]+=1
+        except:
+            v[i]=1
+
+    return v

@@ -255,7 +255,7 @@ def placeone(box, kombu, g):
                 return
     
 
-def fillerup(za, boxen, kombu, bungo):
+def fillerup(za, boxen, kombu, bungo,done):
     box = boxen[za]
     box = box.split(" ")
   #  print(box)
@@ -299,6 +299,8 @@ s=0
 for za in range(len(boxen)):
     print("doing ", za)
 
+    
+    
     d=fillerup(za, boxen, kombu, bungo, done=[za])
     s+=d
     print("--> sum:",s)
