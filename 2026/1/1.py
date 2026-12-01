@@ -19,3 +19,5 @@ lines = [int(x) for x in readlines("input")]
 f=freqcount(lines)
 m=[x[0] for x in sorted(f.items(), key=lambda x:-x[1])]
 print(m[0]*m[1]*m[2])
+m=[x[0] for x in sorted(f.items(), key=lambda x:x[1])]
+print(m[0]*m[1]*m[2])
