@@ -695,8 +695,12 @@ def checkpos(arr, x, y, fun, outofbounds=False):
     if y>=len(arr):
         return outofbounds
 
-    return fun(arr[y][x])
-
+    try:
+        return fun(arr[y][x])
+    except:
+        print ("lookup of",y,x,"failed in array",arr)
+        import sys
+        sys.exit(-1)
 
 
 
