@@ -53,7 +53,6 @@ def arrslice(arr,x1,y1,x2,y2):
 
 
 
-
 def createidenticalarray(arr,value=0):
 
     return [[value for x in range(len(arr[0]))] for y in range(len(arr))]
@@ -65,6 +64,10 @@ def chunks(lst, n):
     for i in range(0, len(lst), n):
         yield lst[i:i + n]
 
+# from internetz
+def chunk_string(s, n):
+    return [s[i:i+n] for i in range(0, len(s), n)]
+        
 # transpose matrix. from python docs
 def transpose (matrix):
     return [[row[i] for row in matrix] for i in range(len(matrix[0]))]
