@@ -11,6 +11,41 @@ import re
 import math
 import sys
 
+
+
+# carthesian to polar and back
+def topolar(x,y,decimals=-1):
+    import cmath
+    if decimals<0:
+        return cmath.polar(complex(x,y))
+    else:
+        t=cmath.polar(complex(x,y))
+
+        r=round(t[0],decimals)
+        p=round(t[1],decimals)
+        return (r,p)
+
+def frompolar(r,p,decimals=-1):
+    import cmath
+    t=cmath.rect(r,p)
+    if decimals<0:
+        return (t.real, t.imag)
+    else:
+        return(round(t.real,decimals),round(t.imag,decimals))
+
+# a function to sort a series of points forming a path to be a clean boundary (removing cross-overs)
+def uncross_boundary(t):
+
+    cx=sum([x[0] for x in t])/len(t)
+    cy=sum([y[1] for y in t])/len(t)
+
+    tp = dict(zip(t,[topolar(x[0]-cx,x[1]-cy) for x in t]))
+    tt = sorted(t,key=lambda x:tp[x][1])
+
+    return tt
+
+assert(uncross_boundary([(1,1),(4,4),(4,1),(1,4)])==[(1, 1), (4, 1), (4, 4), (1, 4)])
+
 # cut out the submatrix between x1y1-x2y2 (inclusive)
 def arrslice(arr,x1,y1,x2,y2):
 
