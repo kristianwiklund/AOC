@@ -717,6 +717,10 @@ assert(addtuples((1,0),(0,1))==(1,1))
 assert(addtuples((-1,0),(1,0))==(0,0))
 assert(addtuples((0,0),(0,0))==(0,0))
 
+# subtract a and b, which are tuples, item for item
+def subtuples(a,b):
+    return tuple([x[0]-x[1] for x in zip (a,b)])
+
 # def check a position in an array to see if it fulfills the lambda function
 # outofbounds is the value used if we are out of the array
 
