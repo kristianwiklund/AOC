@@ -34,5 +34,7 @@ while boll:
         G.remove_node(i)
                     
     if len(G)==1:
-        print(G.nodes())
+        print("part 1:",G.nodes())
         break
+
+    print(list(nx.shortest_path(G,"1","2026")))
