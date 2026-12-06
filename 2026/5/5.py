@@ -15,7 +15,7 @@ from pprint import pprint
 #from shapely import contains
 from itertools import combinations_with_replacement
 
-arr = readarray("input",split=" ",convert=lambda x:x.strip("[]"))
+arr = readarray("input.short",split=" ",convert=lambda x:x.strip("[]"))
 b = arr[0]
 print(b)
 
@@ -25,6 +25,9 @@ def parse(s):
     for i in s:
         try:
             if not ">" in i:
+                if len(v)==4:
+                    return False
+                
                 n = int(i)
                 v+=str(n)
                 continue
@@ -44,14 +47,23 @@ def parse(s):
                 n = int(i[1:])
                 g*=n
                 v=str(g)
+                if len(v)>4:
+                    return False
             case "o":
                 g = int(v)
                 v=format(g, "o")
+                if len(v)>4:
+                    return False
+
+
             case "b":
                 v=v[:-1]
                 if not v:
                     v="0"
-                    
+
+    if len(v)>4:
+        return False
+
     return int(v)
 
 def g(i,n):
@@ -95,3 +107,16 @@ for i in sorted(p.keys()):
 
 print("part 1:",s)
 
+q={}
+s=0
+n=1
+while True:
+    for i in g(b,n):
+        t=parse(i)
+        if t:
+            if not t in q:
+                q[t]=i
+                s+=t
+                print(s,t)
+    n+=1
+        
