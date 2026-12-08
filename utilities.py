@@ -14,13 +14,17 @@ import sys
 
 
 # carthesian to polar and back
-def topolar(x,y,decimals=-1):
+def topolar(x,y,decimals=-1,deg=False):
     import cmath
-    if decimals<0:
-        return cmath.polar(complex(x,y))
-    else:
-        t=cmath.polar(complex(x,y))
+    from math import degrees
+    t=cmath.polar(complex(x,y))
 
+    if deg:
+        t=(t[0],degrees(t[1]))
+
+    if decimals<0:        
+        return t
+    else:
         r=round(t[0],decimals)
         p=round(t[1],decimals)
         return (r,p)
