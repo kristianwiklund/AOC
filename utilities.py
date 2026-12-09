@@ -551,6 +551,9 @@ def poff(path):
 
 from colorama import Fore
 
+def printmap(arr):
+    printpath([],background=arr)
+    
 # print a path (list of tuples) on an array
 def printpath(p,nonum=True, background=None,bgin=None,end="",thex=None,highlight=None):
 
