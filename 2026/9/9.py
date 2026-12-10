@@ -63,8 +63,8 @@ while flag:
                 pc=[]
                 for i in range(len(g)):
 
-                    if x==1 and y==0:
-                        print(g)
+              #      if x==1 and y==0:
+              #          print(g)
                     borr[i][y][x]=(cc[g[i]][i])
                     pc.append(cc[g[i]][i])
                     #               print(pc)
@@ -90,43 +90,50 @@ while flag:
                             arr[y][x]="-"
                             flag=True
 
-#pprint(borr)
-
-for i in range(len(arr)):
-    arr[i]="".join(arr[i]).replace("F.7","F-7")
-    arr[i]="".join(arr[i]).replace("F.J","F-J")
-    arr[i]="".join(arr[i]).replace("L.7","L-7")
-    arr[i]="".join(arr[i]).replace("L.J","L-J")
-
-    arr[i]="".join(arr[i]).replace("-.7","--7")
-    arr[i]="".join(arr[i]).replace("-.J","--J")
-
-    arr[i]="".join(arr[i]).replace("F.-","F--")
-    arr[i]="".join(arr[i]).replace("L.-","L--")
-
-    arr[i]="".join(arr[i]).replace("-.-","---")
-
-
-arr=transpose(arr)
-
-for i in range(len(arr)):
-    arr[i]="".join(arr[i]).replace("L.F","L|F")
-    arr[i]="".join(arr[i]).replace("L.7","L|7")
-    arr[i]="".join(arr[i]).replace("J.7","J|7")
-    arr[i]="".join(arr[i]).replace("J.F","J|F")
-
-    arr[i]="".join(arr[i]).replace("|.7","||7")
-    arr[i]="".join(arr[i]).replace("|.F","||F")
-
-    arr[i]="".join(arr[i]).replace("L.|","L||")
-    arr[i]="".join(arr[i]).replace("J.|","J||")
-
-    arr[i]="".join(arr[i]).replace("|.|","|||")
-
-arr=transpose(transpose(transpose(arr)))
-
-printmap(arr)
+    #pprint(borr)
+    
+    for i in range(len(arr)):
+        m=arr[i]
+        arr[i]="".join(arr[i]).replace("F.7","F-7")
+        arr[i]="".join(arr[i]).replace("F.J","F-J")
+        arr[i]="".join(arr[i]).replace("L.7","L-7")
+        arr[i]="".join(arr[i]).replace("L.J","L-J")
         
+        arr[i]="".join(arr[i]).replace("-.7","--7")
+        arr[i]="".join(arr[i]).replace("-.J","--J")
+        
+        arr[i]="".join(arr[i]).replace("F.-","F--")
+        arr[i]="".join(arr[i]).replace("L.-","L--")
+        
+        arr[i]="".join(arr[i]).replace("-.-","---")
+        if not arr[i]==m:
+            flag=True
+
+    arr=transpose(arr)
+
+    for i in range(len(arr)):
+        m=arr[i]
+        arr[i]="".join(arr[i]).replace("L.F","L|F")
+        arr[i]="".join(arr[i]).replace("L.7","L|7")
+        arr[i]="".join(arr[i]).replace("J.7","J|7")
+        arr[i]="".join(arr[i]).replace("J.F","J|F")
+        
+        arr[i]="".join(arr[i]).replace("|.7","||7")
+        arr[i]="".join(arr[i]).replace("|.F","||F")
+        
+        arr[i]="".join(arr[i]).replace("L.|","L||")
+        arr[i]="".join(arr[i]).replace("J.|","J||")
+        
+        arr[i]="".join(arr[i]).replace("|.|","|||")
+        if not arr[i]==m:
+            flag=True
+
+    
+    arr=transpose(transpose(transpose(arr)))
+
+    printmap(arr)
+    print("----------------------")
+    
 bt = {"|":2,
       "-":3,
       "F":5,
