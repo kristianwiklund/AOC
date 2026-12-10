@@ -12,6 +12,26 @@ import math
 import sys
 
 
+# compare two matrices, print the difference highlighted
+
+def matrixdiff(arr,barr):
+
+    if len(arr)!=len(barr) and len(arr[0])!=len(barr[0]):
+        print ("different size arrays in matrixdiff")
+        sys.exit(-1)
+
+
+    print("-"*len(arr[0]),end="")
+    for y in range(len(arr)):
+        print("")
+        for x in range(len(arr[0])):
+            if arr[y][x]==barr[y][x]:
+                print(".",end="")
+            else:
+                print("X",end="")
+                
+    print("")
+    print("-"*len(arr[0]))
 
 # carthesian to polar and back
 def topolar(x,y,decimals=-1,deg=False):

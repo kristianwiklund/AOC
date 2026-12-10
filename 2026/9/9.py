@@ -41,99 +41,89 @@ cc = {"F":[True, False, False, True],
       ".":[True, True, True, True],
       False:[False, False, False, False]}
 
-# this solves the easy ones 
+
+def checkborr(borr,x,y):
+
+    n = checkallpos(borr,x,y, fun=lambda t:t, outofbounds=[False,False,False,False])
+    k=[]
+    for i in range(4):
+        k.append(n[i][i])
+    return k
+
 flag=True
+
+from copy import deepcopy
+
 while flag:
-    flag=False
-
-    borr={}
-    borr[0]=createidenticalarray(arr,value=False)
-    borr[1]=createidenticalarray(arr,value=False)
-    borr[2]=createidenticalarray(arr,value=False)
-    borr[3]=createidenticalarray(arr,value=False)
-    
-    for y in range(len(arr)):
-        for x in range(len(arr[0])):
-
-            if arr[y][x]==".":
-                g = checkallpos(arr,x,y,lambda x:x)
-                #            print("north, east, south, west")
-                #            print(g)
-
-                pc=[]
-                for i in range(len(g)):
-
-              #      if x==1 and y==0:
-              #          print(g)
-                    borr[i][y][x]=(cc[g[i]][i])
-                    pc.append(cc[g[i]][i])
-                    #               print(pc)
-
-                if sum(pc)==2:
-                    match pc:
-                        case [False, True, True, False]:
-                            arr[y][x]="F"
-                            flag=True
-                        case [False, False, True, True]:
-                            arr[y][x]="7"
-                            flag=True
-                        case [True, True, False, False]:
-                            arr[y][x]="L"
-                            flag=True
-                        case [True, False, False, True]:
-                            arr[y][x]="J"
-                            flag=True
-                        case [True, False, True, False]:
-                            arr[y][x]="|"
-                            flag=True
-                        case [False, True, False, True]:
-                            arr[y][x]="-"
-                            flag=True
-
-    #pprint(borr)
-    
-    for i in range(len(arr)):
-        m=arr[i]
-        arr[i]="".join(arr[i]).replace("F.7","F-7")
-        arr[i]="".join(arr[i]).replace("F.J","F-J")
-        arr[i]="".join(arr[i]).replace("L.7","L-7")
-        arr[i]="".join(arr[i]).replace("L.J","L-J")
+    try:
+        flag=False
         
-        arr[i]="".join(arr[i]).replace("-.7","--7")
-        arr[i]="".join(arr[i]).replace("-.J","--J")
+        borr=createidenticalarray(arr,value=False)
+        morr=createidenticalarray(arr,value=False)
+        korr=createidenticalarray(arr,value=False)
         
-        arr[i]="".join(arr[i]).replace("F.-","F--")
-        arr[i]="".join(arr[i]).replace("L.-","L--")
-        
-        arr[i]="".join(arr[i]).replace("-.-","---")
-        if not arr[i]==m:
-            flag=True
 
-    arr=transpose(arr)
+        # potential connections
+        for y in range(len(arr)):
+            for x in range(len(arr[0])):
+                borr[y][x]=cc[arr[y][x]]
 
-    for i in range(len(arr)):
-        m=arr[i]
-        arr[i]="".join(arr[i]).replace("L.F","L|F")
-        arr[i]="".join(arr[i]).replace("L.7","L|7")
-        arr[i]="".join(arr[i]).replace("J.7","J|7")
-        arr[i]="".join(arr[i]).replace("J.F","J|F")
-        
-        arr[i]="".join(arr[i]).replace("|.7","||7")
-        arr[i]="".join(arr[i]).replace("|.F","||F")
-        
-        arr[i]="".join(arr[i]).replace("L.|","L||")
-        arr[i]="".join(arr[i]).replace("J.|","J||")
-        
-        arr[i]="".join(arr[i]).replace("|.|","|||")
-        if not arr[i]==m:
-            flag=True
+        # potential connections
+        for y in range(len(arr)):
+            for x in range(len(arr[0])):
+                if arr[y][x]==".":
+                    morr[y][x]=checkborr(borr,x,y)
+                    korr[y][x]=sum(morr[y][x])
 
-    
-    arr=transpose(transpose(transpose(arr)))
+        #    print(borr[0][0],morr[0][0],korr[0][0])
+        #    print(korr)
+        
+        for y in range(len(arr)):
+            for x in range(len(arr[0])):
+                if korr[y][x]==2:
+                    ap = [morr[y][x][2],morr[y][x][3],morr[y][x][0],morr[y][x][1]]
+                    k = [t for t in cc if cc[t]==ap]
+                    k=k[0]
+                    arr[y][x]=k
+                    flag=True
+                    raise Ronk
+                elif korr[y][x]==3:
+                    # check if there are two "firm" holders and not only dots
+                    z = checkallpos(arr,x,y,fun=lambda x:x!=".")
+                    # if the positions around us in theory are connectable, we get "true" for each
+                    # position (nesw)
+                    if sum(z)==2:
+                        # exactly two. find which direction we theoretically can connect in
+                        ap = [not p for p in z]
+                        k = [t for t in cc if cc[t]==ap]
+                        # check that the directions are available to us
+                        # ap contains the direction we want to connect to
+                        # morr contains the directions we can connect to
+                        apmorr = [ap[i] and morr[y][x][i] for i in range(4)]
+                        if y==0 and x==1:
+                            print ("korr",korr[y][x])
+                            print ("ap",ap)
+                            print ("morr",morr[y][x])
+                            print(apmorr)
+                            print ("xy",x,y)
+                            print ("k",k)
+                            print ("cc(k)",cc[k[0]])
 
+                        
+                        if sum(apmorr)<=2:
+                            arr[y][x]=k[0]
+                            flag=True
+                            raise Ronk
+                        else:
+                            arr[y][x]="?"
+    except:
+        pass
+
+
+
+    print("--------------")
     printmap(arr)
-    print("----------------------")
-    
+
 bt = {"|":2,
       "-":3,
       "F":5,
@@ -147,5 +137,10 @@ for y in range(len(arr)):
     for x in range(len(arr[0])):
         if arr[y][x] in bt:
             ts+=bt[arr[y][x]]*(1+1000*x+y)
-            
+
 print("part 1:",ts)
+print("--------------------")
+
+isf=readarray("is.f",split="")
+printmap(isf)
+matrixdiff(arr,isf)
