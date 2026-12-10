@@ -15,62 +15,72 @@ from functools import cache
 #from shapely import contains
 
 arr = readarray("input.short",split=" ",convert=lambda x:x.strip("[]"))[0]
+q=set()
 
-@cache
-def bt(num):
-
-    if num==0:
-        return True
-    if num<0:
-        return False
+#@cache
+def bt(num,d=0):
+    global q
     
-    n = str(num)
-    #print(n)
-    for i in arr:
-#        print(i)
+    s = arr
+    v=str(num)
+    
+    if num in q:
+#        print(d)
+        return True
+    q.add(num)
+    
+    for i in s:
+        v=str(num)
         try:
-            v = int(i)
-            if n[-1]==str(v):
-                x=n[:-1]
-                ap=bt(int(x))
-                if ap:
-                    return ap
+            if not ">" in i:
+                if len(v)==4:
+                    bt(int(v),d+1)
+                else:
+                    n = int(i)
+                    v+=str(n)
+                    if int(v)>9999:
+                        v=num
+                    bt(int(v),d+1)
+                    continue
+            else:
+                v=v.replace(i[0],i[3])
+                bt(int(v),d+1)
+                continue
         except:
             pass
 
-        if "->" in i:
-            x = n.replace(i[3],i[0])
-            ap=bt(int(x))
-            if ap:
-                return ap
-        else:
-            match i[0]:
-                case "o":
-                    x = format(num,"o")
-                    ap=bt(int(x))
-                    if ap:
-                        return ap
-                case "/":
-                    x = num*int(i[1])
-                    if x>9999:
-                        continue
-                    ap=bt(x)
-                    if ap:
-                        return ap
-                case "*":
-                    x = num // int(i[1])
-                    ap = bt(x)
-                    if ap:
-                        return ap
-    return False
-            
-    
-    
-s=0
-for i in range(10000):
-    x=bt(i)
-    if x:
-        s+=i
-        print (i)
+        match i[0]:
+            case "/":
+                g = int(v)
+                n = int(i[1:])
+                g//=n
+                v=str(g)
+                bt(int(v),d+1)
+            case "*":
+                g = int(v)
+                n = int(i[1:])
+                g*=n
+                v=str(g)
+                if len(v)>4:
+                    v=str(num)
+                bt(int(v),d+1)
+            case "o":
+                g = int(v)
+                v=format(g, "o")
+                if len(v)>4:
+                    v=str(num)
+                bt(int(v),d+1)
 
-print(s)
+            case "b":
+                v=v[:-1]
+                if not v:
+                    bt(0,d+1)
+                else:
+                    bt(int(v),d+1)
+    return True
+
+bt(0)
+print(sum(q))
+
+a=set(range(0,10000))
+print(a-q)
